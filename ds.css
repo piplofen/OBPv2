@@ -1,0 +1,182 @@
+/* ============================================================
+   ФГБУ «ОБП» — Дизайн-система лендинга
+   База: Airbnb Design System (радиусы, тень, шкала типа, спейсинг)
+   Перекрашено в корпоративную палитру: золото/шампань + графит,
+   на белом холсте. Заголовки — Lora (солидно), UI — Manrope (человечно).
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* ---------- Brand: gold voltage ---------- */
+  --gold:        #b89a5e;   /* decorative gold — icons, lines, on-dark accents */
+  --gold-deep:   #8a6a2e;   /* CTA fill / links — white text safe */
+  --gold-press:  #6f5320;   /* pressed */
+  --gold-soft:   #f5efe2;   /* tint background */
+  --gold-tint:   #faf6ec;   /* lightest warm fill */
+  --gold-line:   #e7dcc2;   /* warm hairline */
+  --gold-disabled:#e2d5b8;
+
+  /* ---------- CTA: «ancient dust» — приглушённое антикварное золото ---------- */
+  --cta-a:    #cdb27a;   /* верхний блик */
+  --cta-b:    #b59a58;   /* низ */
+  --cta-a-h:  #d8bf88;   /* hover */
+  --cta-b-h:  #a78c49;
+  --cta-text: #241c08;   /* тёмный графит-текст на золоте */
+
+  /* ---------- Graphite anchor (dark sections) ---------- */
+  --navy:    #16263a;
+  --navy-2:  #1d3349;
+  --navy-3:  #28455f;
+
+  /* ---------- Surfaces ---------- */
+  --canvas:        #ffffff;
+  --surface-soft:  #faf8f3;   /* warm off-white */
+  --surface-strong:#efeadf;   /* photo placeholder fill */
+  --surface-card:  #ffffff;
+
+  /* ---------- Text ---------- */
+  --ink:       #20262e;
+  --body:      #46505b;
+  --muted:     #6c7682;
+  --muted-soft:#97a0aa;
+  --on-primary:#ffffff;
+  --on-dark:   #ffffff;
+  --on-dark-soft: #c3cdd8;
+
+  /* ---------- Hairlines ---------- */
+  --hairline:      #e6e1d6;
+  --hairline-soft: #f0ece2;
+  --border-strong: #cbc3b2;
+
+  /* ---------- Semantic ---------- */
+  --error: #c13515;
+  --ok:    #2f7d4f;
+  --scrim: rgba(18, 22, 28, 0.55);
+
+  /* ---------- Type ---------- */
+  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700; --fw-extra:800;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-xxs:2px; --space-xs:4px; --space-sm:8px; --space-md:12px;
+  --space-base:16px; --space-lg:24px; --space-xl:32px; --space-xxl:48px; --space-section:80px;
+
+  /* ---------- Radius ---------- */
+  --radius-xs:6px; --radius-sm:10px; --radius-md:16px; --radius-lg:22px;
+  --radius-xl:32px; --radius-full:9999px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-card: rgba(20,24,30,0.02) 0 0 0 1px, rgba(20,24,30,0.04) 0 2px 8px 0, rgba(20,24,30,0.08) 0 8px 24px -6px;
+  --shadow-pop:  rgba(20,24,30,0.10) 0 16px 48px -12px, rgba(20,24,30,0.06) 0 4px 12px -2px, rgba(20,24,30,0.03) 0 0 0 1px;
+  --shadow-soft: rgba(20,24,30,0.05) 0 4px 16px -4px;
+
+  --nav-height: 76px;
+  --content-max: 1240px;
+}
+
+/* ============================================================ BASE */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-size: 16px;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--gold); color: #fff; }
+
+.container { max-width: var(--content-max); margin: 0 auto; padding: 0 32px; }
+.container--wide { max-width: 1360px; }
+
+/* ============================================================ TYPE */
+.display { font-family: var(--font-display); font-weight: var(--fw-semibold); color: var(--ink); letter-spacing: -0.01em; line-height: 1.08; }
+.eyebrow { font-size: 12px; font-weight: var(--fw-bold); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); }
+.section-kicker { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+.section-kicker::before { content:""; width:24px; height:1.5px; background:var(--gold); display:inline-block; }
+.lede { font-size: 18px; line-height: 1.6; color: var(--body); font-weight: 400; }
+
+h1,h2,h3,h4 { margin: 0; }
+
+/* ============================================================ BUTTONS */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:none;
+  font-family: var(--font-sans); font-weight: 600; border-radius: var(--radius-full);
+  transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .12s ease;
+  white-space: nowrap; }
+.btn:active { transform: translateY(1px); }
+.btn--lg { font-size:16px; padding:0 28px; height:56px; }
+.btn--md { font-size:15px; padding:0 22px; height:48px; }
+.btn--sm { font-size:14px; padding:0 16px; height:40px; }
+.btn--primary { background: linear-gradient(160deg, var(--cta-a), var(--cta-b)); color: var(--cta-text); }
+.btn--primary:hover { background: linear-gradient(160deg, var(--cta-a-h), var(--cta-b-h)); }
+.btn--dark { background: var(--navy); color:#fff; }
+.btn--dark:hover { background: var(--navy-2); }
+.btn--ghost { background: transparent; color: var(--ink); border:1.5px solid var(--border-strong); }
+.btn--ghost:hover { border-color: var(--ink); background: var(--surface-soft); }
+.btn--ghost-gold { background: transparent; color: var(--gold-deep); border:1.5px solid var(--gold-line); }
+.btn--ghost-gold:hover { border-color: var(--gold-deep); background: var(--gold-tint); }
+.btn--on-dark { background:#fff; color: var(--navy); }
+.btn--on-dark:hover { background: var(--gold-tint); }
+.btn--link { background:none; color:var(--gold-deep); padding:0; height:auto; font-weight:700; }
+.btn--link:hover { text-decoration: underline; }
+.btn:disabled { background: var(--gold-disabled); color:#fff; cursor:not-allowed; }
+
+/* ============================================================ ICONS */
+.ic { display:inline-flex; align-items:center; justify-content:center; line-height:0; }
+.iconbtn { display:inline-flex; align-items:center; justify-content:center; border-radius:var(--radius-full);
+  border:1px solid var(--hairline); background:#fff; color:var(--ink); transition:.15s; }
+.iconbtn:hover { box-shadow: var(--shadow-card); border-color: var(--gold-line); }
+
+/* ============================================================ BADGES / CHIPS */
+.badge { display:inline-flex; align-items:center; gap:6px; border-radius:var(--radius-full); font-weight:700; font-size:12px; padding:6px 12px; }
+.badge--gold { background: var(--gold-soft); color: var(--gold-deep); }
+.badge--light { background:#fff; color:var(--ink); box-shadow: var(--shadow-card); }
+.badge--ondark { background: rgba(255,255,255,.1); color: var(--gold); border:1px solid rgba(184,154,94,.4); }
+.badge--ok { background:#e9f4ee; color:var(--ok); }
+
+.chip { display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:var(--radius-full);
+  border:1px solid var(--hairline); background:#fff; font-size:14px; font-weight:600; color:var(--ink); transition:.15s; cursor:pointer; }
+.chip:hover { border-color: var(--gold); background: var(--gold-tint); }
+.chip.is-active { background: var(--navy); color:#fff; border-color: var(--navy); }
+
+/* ============================================================ FIELDS */
+.field { display:flex; flex-direction:column; gap:7px; }
+.field__label { font-size:13px; font-weight:600; color:var(--ink); }
+.input, .select { height:54px; border:1.5px solid var(--hairline); border-radius:var(--radius-sm);
+  padding:0 16px; font-size:15px; font-family:var(--font-sans); color:var(--ink); background:#fff; outline:none; transition:border-color .15s, box-shadow .15s; width:100%; }
+.input::placeholder { color: var(--muted-soft); }
+.input:focus, .select:focus { border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(138,106,46,.12); }
+.input.is-error { border-color: var(--error); }
+.select { appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236c7682' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"); background-repeat:no-repeat; background-position:right 14px center; padding-right:42px; cursor:pointer; }
+
+/* ============================================================ CARD */
+.card { background: var(--surface-card); border:1px solid var(--hairline); border-radius: var(--radius-md); }
+.photo { position:relative; background: linear-gradient(135deg,#efeadf,#e4ddcd); display:flex; align-items:center; justify-content:center; overflow:hidden; color:#c9bfa6; }
+.photo svg { opacity:.7; }
+.photo--navy { background: linear-gradient(135deg,#1d3349,#16263a); color: rgba(184,154,94,.45); }
+
+/* ============================================================ HELPERS */
+.row { display:flex; align-items:center; }
+.hide-scroll { scrollbar-width:none; }
+.hide-scroll::-webkit-scrollbar { display:none; }
+.stars { display:inline-flex; gap:2px; color: var(--gold-deep); }
+.divider { border:none; border-top:1px solid var(--hairline); }
+
+/* reveal-on-scroll */
+.reveal { opacity:0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity:1; transform:none; }
+
+/* ============================================================ ACCESSIBILITY MODE (версия для слабовидящих) */
+body.a11y { font-size: 19px; }
+body.a11y { --gold-deep:#5c4612; --muted:#3a4149; --body:#23282e; --hairline:#b9b09c; }
+body.a11y img:not(.keep-color), body.a11y .photo { filter: grayscale(1) contrast(1.05); }
+body.a11y .display { letter-spacing: 0; }
+body.a11y .btn--primary { background:#000; color:#fff; }
+body.a11y .btn--primary:hover { background:#222; }
+body.a11y * { transition:none !important; animation:none !important; }
