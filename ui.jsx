@@ -52,7 +52,7 @@ function TopBar({ onA11y, a11y }) {
         </div>
         <div className="utilbar__right">
           <span className="utilbar__item utilbar__dim"><Icon name="clock" size={14} stroke={2} /> {ORG.hours}</span>
-          <a className="utilbar__item" href={ORG.lk} target="_blank" rel="noreferrer"><Icon name="user-round" size={14} stroke={2} /> Личный кабинет</a>
+          <a className="utilbar__item" href={ORG.lk}><Icon name="user-round" size={14} stroke={2} /> Личный кабинет</a>
           <button className={'utilbar__a11y' + (a11y ? ' is-on' : '')} onClick={onA11y} aria-pressed={a11y}>
             <Icon name="eye" size={15} stroke={2} /> Версия для слабовидящих
           </button>

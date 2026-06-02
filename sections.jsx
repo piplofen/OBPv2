@@ -243,9 +243,9 @@ function ContactCTA({ onSubmitLead }) {
               <span className="contact__channel-ic"><Icon name="phone" size={20} stroke={2} /></span>
               <span><small>Позвонить</small><b>{ORG.phone}</b></span>
             </a>
-            <a className="contact__channel" href={ORG.lk} target="_blank" rel="noreferrer">
+            <a className="contact__channel" href={ORG.lk}>
               <span className="contact__channel-ic"><Icon name="monitor-smartphone" size={20} stroke={2} /></span>
-              <span><small>Личный кабинет</small><b>lk.kremlinmed.ru</b></span>
+              <span><small>Личный кабинет</small><b>Открыть кабинет</b></span>
             </a>
             <div className="contact__channel">
               <span className="contact__channel-ic"><Icon name="map-pin" size={20} stroke={2} /></span>
@@ -322,7 +322,7 @@ function Footer({ onA11y }) {
             <a href={'mailto:' + ORG.email}>{ORG.email}</a>
           </div>
           <div className="footer__actions">
-            <a className="btn btn--on-dark btn--md" href={ORG.lk} target="_blank" rel="noreferrer">Личный кабинет</a>
+            <a className="btn btn--on-dark btn--md" href={ORG.lk}>Личный кабинет</a>
             <button className="footer__a11y" onClick={onA11y}><Icon name="eye" size={16} stroke={2} /> Версия для слабовидящих</button>
             <span className="footer__soc">
               {['send', 'youtube', 'rss'].map((s, i) => (

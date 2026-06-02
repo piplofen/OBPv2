@@ -62,7 +62,7 @@ function AppointmentForm({ preset, onDone }) {
           </select></div>
       </div>
       <button className="btn btn--primary btn--lg" style={{ width: '100%' }} onClick={submit}>Подтвердить запись</button>
-      <p className="apptform__note">Или запишитесь самостоятельно в <a href={ORG.lk} target="_blank" rel="noreferrer">личном кабинете</a></p>
+      <p className="apptform__note">Или запишитесь самостоятельно в <a href={ORG.lk}>личном кабинете</a></p>
     </div>
   );
 }
